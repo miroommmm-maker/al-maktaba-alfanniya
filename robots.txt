@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://miroommmm-maker.github.io/al-maktaba-alfanniya/sitemap.xml
