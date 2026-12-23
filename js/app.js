@@ -150,7 +150,7 @@ var PARENT={};
 function cardHTML(id,ar,en,img,i){return '<a class="card" href="#'+id+'" data-go="'+id+'" style="--d:'+(i*70)+'ms"><img src="img/'+img+'.jpg" alt="" loading="lazy"><b>'+L(ar,en)+'</b></a>'}
 CORNERS.forEach(function(c){if(!c.items)return;var s=document.createElement('section');s.className='sec corner';s.id=c.id;s.dataset.navAr=c.ar;s.dataset.navEn=c.en;
  s.innerHTML='<div class="wrap"><h2>'+L(c.ar,c.en)+'</h2><p class="intro">'+L(c.da,c.de)+'</p><div class="cards">'+c.items.map(function(id,i){var t=document.getElementById(id);PARENT[id]=c.id;return cardHTML(id,t.dataset.navAr,t.dataset.navEn,IMG[id],i)}).join('')+'</div></div>';IMG[c.id]=c.img;$('main').appendChild(s)});
-PARENT['st-pdf']='stories';IMG['st-pdf']='stories';PARENT['st-clay']='stories';PARENT['st-weaving']='stories';IMG['st-clay']='stories';IMG['st-weaving']='stories';PARENT['st-foil']='stories';PARENT['st-recycle']='stories';IMG['st-foil']='stories';IMG['st-recycle']='stories';
+PARENT['st-pdf']='stories';IMG['st-pdf']='stories';PARENT['st-clay']='stories';PARENT['st-weaving']='stories';IMG['st-clay']='stories';IMG['st-weaving']='stories';PARENT['st-foil']='stories';PARENT['st-recycle']='stories';IMG['st-foil']='stories';IMG['st-recycle']='stories';PARENT['st-nature']='stories';IMG['st-nature']='stories';
 SECS=$$('section.sec');
 $('#cards').className='cards corners';
 $('#cards').innerHTML=CORNERS.map(function(c,i){return cardHTML(c.id,c.ar,c.en,c.img,i)}).join('');
