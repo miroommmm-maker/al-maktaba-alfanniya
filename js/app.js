@@ -143,17 +143,18 @@ var CORNERS=[
 {id:'c-play',ar:'ركن التعلّم باللعب',en:'Play & Learn Corner',da:'العب واجمع النجوم، وتعلّم الألوان وعناصر الفن.',de:'Play, collect stars and learn colors and art elements.',img:'games',items:['g-run','g-maze','g-treasure','g-bubble','g-bucket','g-merge','g-memory','g-dots','g-sort','g-fly']},
 {id:'c-color',ar:'ركن مختبر الألوان',en:'Color Lab Corner',da:'امزج الألوان واكتشف عالمها.',de:'Mix colors and explore their world.',img:'basics',items:['mix','colors']},
 {id:'fbh',ar:'ركن فن بلا حدود',en:'Art Without Limits Corner',img:'fbh',items:null},
-{id:'c-stories',ar:'ركن القصص المصورة',en:'Comics Corner',da:'اقرأ قصصًا مصورة وشاهد حكايات الغابة الخضراء.',de:'Read comics and watch the Green Forest tales.',img:'stories',items:['stories','forest']},
+{id:'stories',ar:'مكتبة الأطفال',en:'Children’s Library',sa:'القصص المصورة',se:'Comics',img:'stories',items:null},
+{id:'forest',ar:'قناة الغابة الخضراء',en:'Green Forest Channel',sa:'قيمة ومعلومة',se:'A Value and a Fact',img:'forest',items:null},
 {id:'c-create',ar:'ركن الإبداع',en:'Creativity Corner',da:'ارسم ولوّن وجرّب أفكارًا جديدة.',de:'Draw, color and try new ideas.',img:'gallery',items:['gallery','color','idea']},
 {id:'future',ar:'ركن فن المستقبل',en:'Future Art Corner',img:'ours',items:null}];
 var PARENT={};
-function cardHTML(id,ar,en,img,i){return '<a class="card" href="#'+id+'" data-go="'+id+'" style="--d:'+(i*70)+'ms"><img src="img/'+img+'.jpg" alt="" loading="lazy"><b>'+L(ar,en)+'</b></a>'}
+function cardHTML(id,ar,en,img,i,sa,se){return '<a class="card" href="#'+id+'" data-go="'+id+'" style="--d:'+(i*70)+'ms"><img src="img/'+img+'.jpg" alt="" loading="lazy"><b>'+L(ar,en)+(sa?'<small>'+L(sa,se)+'</small>':'')+'</b></a>'}
 CORNERS.forEach(function(c){if(!c.items)return;var s=document.createElement('section');s.className='sec corner';s.id=c.id;s.dataset.navAr=c.ar;s.dataset.navEn=c.en;
  s.innerHTML='<div class="wrap"><h2>'+L(c.ar,c.en)+'</h2><p class="intro">'+L(c.da,c.de)+'</p><div class="cards">'+c.items.map(function(id,i){var t=document.getElementById(id);PARENT[id]=c.id;return cardHTML(id,t.dataset.navAr,t.dataset.navEn,IMG[id],i)}).join('')+'</div></div>';IMG[c.id]=c.img;$('main').appendChild(s)});
 PARENT['st-pdf']='stories';IMG['st-pdf']='stories';PARENT['st-clay']='stories';PARENT['st-weaving']='stories';IMG['st-clay']='stories';IMG['st-weaving']='stories';PARENT['st-foil']='stories';PARENT['st-recycle']='stories';IMG['st-foil']='stories';IMG['st-recycle']='stories';PARENT['st-nature']='stories';IMG['st-nature']='stories';
 SECS=$$('section.sec');
 $('#cards').className='cards corners';
-$('#cards').innerHTML=CORNERS.map(function(c,i){return cardHTML(c.id,c.ar,c.en,c.img,i)}).join('');
+$('#cards').innerHTML=CORNERS.map(function(c,i){return cardHTML(c.id,c.ar,c.en,c.img,i,c.sa,c.se)}).join('');
 $('#nav').innerHTML=CORNERS.map(function(c){return '<a href="#'+c.id+'" data-go="'+c.id+'">'+L(c.ar,c.en)+'</a>'}).join('');
 SECS.forEach(function(s){var w=s.querySelector('.wrap'),h=document.createElement('div'),par=PARENT[s.id]||'home';h.className='banner';var bi=({forest:'forest-wide',fbh:'fbh-wide'})[s.id]||IMG[s.id];h.style.setProperty('--im','url(img/'+bi+'.jpg)');h.innerHTML='<img src="img/'+bi+'.jpg" alt=""><button type="button" class="btn ghost back" data-go="'+par+'">'+(par==='home'?L('→ الرئيسية','← Home'):L('→ رجوع','← Back'))+'</button>';w.insertBefore(h,w.firstChild)});
 function go0(id){var home=(id==='home'||!document.getElementById(id));document.body.classList.toggle('inpage',!home);SECS.forEach(function(s){s.classList.toggle('show',s.id===id)});var top=PARENT[id]||id;$$('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.go===top)});window.scrollTo(0,0)}
